@@ -1,16 +1,21 @@
 class Solution {
-    public int reverse(int x) {
-        long revrseN = 0;
-        int lastG;
-        // It's safer to avoid Math.abs on Integer.MIN_VALUE, so we'll work with x directly:
-        int temp = x;
-        while (temp != 0) {
-            lastG = temp % 10;
-            temp /= 10;
-            revrseN = revrseN * 10 + lastG;
+    public boolean isPalindrome(int x) {
+        // Negative numbers can't be palindrome
+        if (x < 0) return false;
+
+        int original = x;
+        int rev = 0;
+
+        while (x != 0) {
+            int rem = x % 10;
+            x /= 10;
+
+            // overflow safety (optional for this problem)
+            if (rev > Integer.MAX_VALUE/10) return false;
+
+            rev = rev * 10 + rem;
         }
 
-        if (revrseN < Integer.MIN_VALUE || revrseN > Integer.MAX_VALUE) return 0;
-        return (int) revrseN;
+        return rev == original;
     }
 }
